@@ -44,6 +44,8 @@ var cutscene_panel: PanelContainer
 var cutscene_lbl: Label
 var victory_panel: PanelContainer
 var victory_lbl: Label
+var gacha_bingo_panel: PanelContainer
+var sak_yant_vfx: Sprite2D
 
 var mode: String = "HUB" # HUB, STAGE, VICTORY
 var hub_loc: String = "MILITARY_CAMP"
@@ -81,7 +83,7 @@ func _ready() -> void:
 	_build_ui_hud()
 	_enter_hub_mode("MILITARY_CAMP")
 	_wire_bridge_signals()
-	Stage1Audio.play_bgm("BGM_01_EP1_Action.mp3", -8.0)
+	Stage1Audio.play_bgm("BGM_01_EP1_Explore.mp3", -8.0)
 
 
 func _setup_controllers() -> void:
@@ -325,21 +327,88 @@ func _build_ui_hud() -> void:
 	var row3 := HBoxContainer.new()
 	hv.add_child(row3)
 	var btn_loc := Button.new()
-	btn_loc.text = "สลับค่าย/ตลาดกลาง"
-	btn_loc.pressed.connect(func(): _enter_hub_mode("CENTRAL_MARKET" if hub_loc == "MILITARY_CAMP" else "MILITARY_CAMP"))
+	btn_loc.text = "สลับค่าย/ตลาด/เมืองค่าย 4 โซน"
+	btn_loc.pressed.connect(func():
+		var next_loc := "CENTRAL_MARKET" if hub_loc == "MILITARY_CAMP" else ("CAMP_TOWN_4Z" if hub_loc == "CENTRAL_MARKET" else "MILITARY_CAMP")
+		_enter_hub_mode(next_loc)
+	)
 	row3.add_child(btn_loc)
 	var btn_map := Button.new()
-	btn_map.text = "เปิดแผนที่สมุดข่อย (UI_15)"
+	btn_map.text = "แผนที่ (UI_15)"
 	btn_map.pressed.connect(func(): _toggle_world_map(true))
 	row3.add_child(btn_map)
 	var btn_rooster := Button.new()
-	btn_rooster.text = "เวทีตีไก่ (ROOSTER)"
+	btn_rooster.text = "เวทีตีไก่"
 	btn_rooster.pressed.connect(func(): _open_minigame("ROOSTER"))
 	row3.add_child(btn_rooster)
 	var btn_horse := Button.new()
-	btn_horse.text = "ขี่ม้าศึก (HORSE)"
+	btn_horse.text = "ขี่ม้าศึก"
 	btn_horse.pressed.connect(func(): _open_minigame("HORSE"))
 	row3.add_child(btn_horse)
+	var btn_forge := Button.new()
+	btn_forge.text = "ตีดาบไฟอาคม"
+	btn_forge.pressed.connect(func(): _open_minigame("FORGE"))
+	row3.add_child(btn_forge)
+	var btn_gacha := Button.new()
+	btn_gacha.text = "กาชา/บิงโก 3x3"
+	btn_gacha.pressed.connect(func(): _toggle_gacha_bingo(true))
+	row3.add_child(btn_gacha)
+
+	# UI_12 Economy Potions & Rarity6 Badge (Bottom-Left above hub_panel)
+	var ui12_bar := TextureRect.new()
+	ui12_bar.texture = load("res://assets/ui/UI_12_Economy_Potions_Rarity6_Sheet.png")
+	ui12_bar.position = Vector2(18, 492)
+	ui12_bar.custom_minimum_size = Vector2(180, 62)
+	ui12_bar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ui12_bar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hub_panel.add_child(ui12_bar)
+
+	# UI_14 Mobile Virtual Joystick (Bottom-Left)
+	var joy_tex := AtlasTexture.new()
+	joy_tex.atlas = load("res://assets/ui/UI_14_MobileHUD_And_SakYantVFX_Sheet.png")
+	joy_tex.region = Rect2(176, 59, 321, 370)
+	var joy_rect := TextureRect.new()
+	joy_rect.texture = joy_tex
+	joy_rect.position = Vector2(24, 410)
+	joy_rect.custom_minimum_size = Vector2(110, 110)
+	joy_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	joy_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	joy_rect.modulate.a = 0.78
+	ui_layer.add_child(joy_rect)
+
+	# Sak Yant Kill Burst VFX (UI_14)
+	sak_yant_vfx = Sprite2D.new()
+	sak_yant_vfx.texture = load("res://assets/ui/UI_14_MobileHUD_And_SakYantVFX_Sheet.png")
+	sak_yant_vfx.region_enabled = true
+	sak_yant_vfx.region_rect = Rect2(141, 429, 392, 308)
+	sak_yant_vfx.z_index = 44
+	sak_yant_vfx.scale = Vector2(0.55, 0.55)
+	sak_yant_vfx.visible = false
+	world_root.add_child(sak_yant_vfx)
+
+	# UI_13 Thai Shrine Gacha + 3x3 Bingo Modal
+	gacha_bingo_panel = PanelContainer.new()
+	gacha_bingo_panel.position = Vector2(200, 95)
+	gacha_bingo_panel.custom_minimum_size = Vector2(880, 490)
+	gacha_bingo_panel.visible = false
+	ui_layer.add_child(gacha_bingo_panel)
+	var gbox := VBoxContainer.new()
+	gacha_bingo_panel.add_child(gbox)
+	var gtitle := Label.new()
+	gtitle.text = "ศาลเจ้ากาชาไทย & กระดานบิงโก 3x3 (UI_13 — เชื่อมบัญชี CORE08)"
+	gtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	gtitle.add_theme_font_size_override("font_size", 20)
+	gbox.add_child(gtitle)
+	var gimg := TextureRect.new()
+	gimg.texture = load("res://assets/ui/UI_13_Gacha_And_3x3_Bingo_Sheet.png")
+	gimg.custom_minimum_size = Vector2(840, 390)
+	gimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	gimg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	gbox.add_child(gimg)
+	var gclose := Button.new()
+	gclose.text = "ปิดหน้าต่างกาชา/บิงโก"
+	gclose.pressed.connect(func(): _toggle_gacha_bingo(false))
+	gbox.add_child(gclose)
 
 	# World Map Overlay (UI_15_Ayutthaya_WorldMap_Board.webp)
 	world_map_panel = PanelContainer.new()
@@ -557,8 +626,9 @@ func _enter_hub_mode(location_id: String) -> void:
 	enemy_nodes.clear()
 	prop_nodes.clear()
 
-	var bg_path := "res://assets/bg/BG_HUB_01_MilitaryCamp.webp" if location_id == "MILITARY_CAMP" else "res://assets/bg/BG_HUB_02_CentralMarket.webp"
-	var bg := _make_sprite(bg_path, Vector2(640, 360), Vector2(1280.0 / 1920.0, 720.0 / 1080.0), 0)
+	var bg_path := "res://assets/bg/BG_01_CampTown_MainHub_Parallax.webp" if location_id == "CAMP_TOWN_4Z" else ("res://assets/bg/BG_HUB_01_MilitaryCamp.webp" if location_id == "MILITARY_CAMP" else "res://assets/bg/BG_HUB_02_CentralMarket.webp")
+	var bg_tex: Texture2D = load(bg_path)
+	var bg := _make_sprite(bg_path, Vector2(640, 360), Vector2(1280.0 / float(bg_tex.get_width()), 720.0 / float(bg_tex.get_height())), 0)
 	bg_layer.add_child(bg)
 
 	# Ground tiles
@@ -613,7 +683,7 @@ func _start_stage1(difficulty_id: String = "NORMAL") -> void:
 	# Samut Khoi Story Intro Cutscene + Real VO
 	cutscene_lbl.text = "【นิทานสมุดข่อย — บทที่ 1 : เงามืดแห่งป่าศิลา】\nกองทัพทมิฬและราชันย์ยักษ์ศิลาบุกยึดด่านป่าศิลาอาคม จงฝ่าฟัน 4 โซน ช่วยตัวประกัน ค้นหาถ้ำลับใต้บาดาล และโค่นราชันย์ยักษ์ศิลา!"
 	cutscene_panel.visible = true
-	Stage1Audio.play_bgm("BGM_01_EP1_Action.mp3", -6.0)
+	Stage1Audio.play_bgm("BGM_01_EP1_Explore.mp3", -6.0)
 	Stage1Audio.play_vo("VO_04_EP1_Story_Intro_SamutKhoi.wav")
 	_refresh_hud_labels()
 
@@ -1035,6 +1105,11 @@ func _show_toast(msg: String) -> void:
 var active_minigame: Node = null
 
 
+func _toggle_gacha_bingo(open_state: bool) -> void:
+	if gacha_bingo_panel:
+		gacha_bingo_panel.visible = open_state
+
+
 func _open_minigame(kind: String) -> void:
 	if is_instance_valid(active_minigame):
 		active_minigame.queue_free()
@@ -1042,6 +1117,11 @@ func _open_minigame(kind: String) -> void:
 	world_root.visible = false
 	if kind == "ROOSTER":
 		var mg := RoosterArenaController.new()
+		mg.minigame_closed.connect(_on_minigame_closed)
+		add_child(mg)
+		active_minigame = mg
+	elif kind == "FORGE":
+		var mg := FireForgeController.new()
 		mg.minigame_closed.connect(_on_minigame_closed)
 		add_child(mg)
 		active_minigame = mg
@@ -1059,7 +1139,7 @@ func _on_minigame_closed() -> void:
 	cam.make_current()
 
 
-# --- Automated QA_16 / QA_17 / QA_18 Live Engine Verification Hook ---
+# --- Automated QA_16 / QA_17 / QA_18 / QA_19 Live Engine Verification Hook ---
 func _on_qa_command(cmd: String, args: Dictionary) -> void:
 	if cmd == "open_rooster":
 		_open_minigame("ROOSTER")
@@ -1077,6 +1157,29 @@ func _on_qa_command(cmd: String, args: Dictionary) -> void:
 		if active_minigame is HorseRescueController:
 			var h: HorseRescueController = active_minigame
 			h._start_run()
+		return
+	elif cmd == "open_forge":
+		_open_minigame("FORGE")
+		return
+	elif cmd == "forge_strike":
+		if active_minigame is FireForgeController:
+			var fg: FireForgeController = active_minigame
+			fg.cursor_norm = 0.50
+			fg._on_hammer_strike()
+		return
+	elif cmd == "open_gacha_bingo":
+		if is_instance_valid(active_minigame):
+			active_minigame.queue_free()
+			_on_minigame_closed()
+		_enter_hub_mode("CAMP_TOWN_4Z")
+		_toggle_gacha_bingo(true)
+		return
+	elif cmd == "camp_4zone":
+		if is_instance_valid(active_minigame):
+			active_minigame.queue_free()
+			_on_minigame_closed()
+		_enter_hub_mode("CAMP_TOWN_4Z")
+		_toggle_gacha_bingo(false)
 		return
 	if cmd == "set_panel":
 		if is_instance_valid(active_minigame):

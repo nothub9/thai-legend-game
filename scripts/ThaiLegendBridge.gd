@@ -13,7 +13,7 @@ signal combat_swap_lock_changed(is_locked: bool)
 signal qa_command_received(cmd: String, args: Dictionary)
 
 const BRIDGE_VERSION := "1.1.0"
-const BUILD_VERSION := "v07_PKG2_WIP"
+const BUILD_VERSION := "v07_FINAL_RC"
 const STAGE_ID := "EP1_1_1"
 const STANDALONE_SAVE_PATH := "user://thai_legend_standalone_v06.json"
 

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "image": "UI_12_Economy_Potions_Rarity6_Sheet.png",
+    "size": {
+      "w": 1344,
+      "h": 756
+    },
+    "qa_status": "PASS",
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "frames": {
+    "potion_hp_red": {
+      "x": 211,
+      "y": 48,
+      "w": 305,
+      "h": 332,
+      "pivot_x": 152,
+      "pivot_y": 166
+    },
+    "elixir_sp_blue": {
+      "x": 862,
+      "y": 35,
+      "w": 256,
+      "h": 349,
+      "pivot_x": 128,
+      "pivot_y": 174
+    },
+    "tamlueng_coins_and_ore": {
+      "x": 125,
+      "y": 455,
+      "w": 439,
+      "h": 263,
+      "pivot_x": 220,
+      "pivot_y": 132
+    },
+    "rarity_6_frames_cluster": {
+      "x": 780,
+      "y": 437,
+      "w": 439,
+      "h": 284,
+      "pivot_x": 220,
+      "pivot_y": 142
+    }
+  }
+}

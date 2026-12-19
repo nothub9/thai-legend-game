@@ -260,6 +260,8 @@ func _start_run() -> void:
 	is_ducking = false
 	cam.zoom = Vector2(1.10, 1.10)
 
+	Stage1Audio.play_minigame_bgm(MINIGAME_ID)
+	Stage1Audio.play_minigame_trigger(MINIGAME_ID, "stable_select_horse")
 	if ThaiLegendBridge:
 		ThaiLegendBridge.emit_minigame_start(MINIGAME_ID, active_run_ref, {"horseId": selected_horse["id"]})
 
@@ -328,7 +330,7 @@ func _process(delta: float) -> void:
 				hostages_rescued += 1
 				slash_timer = 0.22
 				hitstop_timer = HITSTOP_RESCUE_SEC
-				Stage1Audio.play_sfx("sfx_sword_slash_01.wav")
+				Stage1Audio.play_sfx("sfx_twin_flurry_slash.wav")
 			elif ent["kind"] == "BARRICADE" and horse_pos.y > FLOOR_Y - 60.0:
 				ent["done"] = true
 				energy = maxf(0.0, energy - 10.0)
@@ -396,7 +398,7 @@ func _act_duck() -> void:
 func _act_slash() -> void:
 	if state == "RUNNING":
 		slash_timer = 0.25
-		Stage1Audio.play_sfx("sfx_sword_slash_01.wav")
+		Stage1Audio.play_sfx("sfx_twin_flurry_slash.wav")
 
 
 func _finish_run() -> void:

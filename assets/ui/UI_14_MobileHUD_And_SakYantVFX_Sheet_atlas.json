@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "image": "UI_14_MobileHUD_And_SakYantVFX_Sheet.png",
+    "size": {
+      "w": 1344,
+      "h": 756
+    },
+    "qa_status": "PASS",
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "frames": {
+    "mobile_virtual_joystick": {
+      "x": 176,
+      "y": 59,
+      "w": 321,
+      "h": 370,
+      "pivot_x": 160,
+      "pivot_y": 185
+    },
+    "mobile_combat_buttons_3": {
+      "x": 758,
+      "y": 60,
+      "w": 489,
+      "h": 369,
+      "pivot_x": 244,
+      "pivot_y": 184
+    },
+    "fx_kill_sak_yant_burst": {
+      "x": 141,
+      "y": 429,
+      "w": 392,
+      "h": 308,
+      "pivot_x": 196,
+      "pivot_y": 154
+    },
+    "hud_hero_hp_sp_frame": {
+      "x": 698,
+      "y": 488,
+      "w": 595,
+      "h": 211,
+      "pivot_x": 298,
+      "pivot_y": 106
+    }
+  }
+}

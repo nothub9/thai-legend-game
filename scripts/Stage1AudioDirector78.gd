@@ -192,13 +192,13 @@ func play_sfx_slice(filename: String, start_sec: float, end_sec: float, volume_d
 func on_weapon_attack(weapon_class: String, combo_step: int) -> void:
 	match weapon_class:
 		"GREATSWORD":
-			play_sfx("sfx_greatsword_heavy_cleave.wav" if combo_step >= 3 else "sfx_greatsword_swing_heavy.wav")
+			play_sfx("sfx_gs_cleave_impact3.wav" if combo_step >= 3 else "sfx_gs_swing_heavy1.wav")
 		"TWINSWORDS":
 			play_sfx("sfx_twin_xslash_finisher.wav" if combo_step >= 5 else "sfx_twin_flurry_slash.wav")
 		"SWORD_SHIELD":
-			play_sfx("sfx_shield_bash_stun.wav" if combo_step >= 3 else "sfx_sword_slash_01.wav")
+			play_sfx("sfx_shield_bash_stun.wav" if combo_step >= 3 else "sfx_twin_flurry_slash.wav")
 		_:
-			play_sfx("sfx_sword_slash_01.wav", 0.0, 0.96 + 0.06 * float(combo_step % 3))
+			play_sfx("sfx_twin_flurry_slash.wav", 0.0, 0.96 + 0.06 * float(combo_step % 3))
 
 
 func on_shield_guard(is_perfect: bool) -> void:
@@ -254,3 +254,79 @@ func on_boss03_earth_spikes() -> void:
 
 func on_stage_victory_fanfare() -> void:
 	play_sfx("sfx_thai_victory_fanfare_and_gong.wav")
+
+
+# --- Minigames Audio Trigger Map (MINIGAMES_AUDIO_TRIGGER_MAP.json) ---
+const MINIGAME_AUDIO_MAP_PATH := "res://assets/data/MINIGAMES_AUDIO_TRIGGER_MAP.json"
+const MINIGAME_SFX_REAL_MAP := {
+	"bgm_rooster_village_drums": "BGM_04_EP1_Duel_WarDrums.mp3",
+	"bgm_camp_war_drums": "BGM_04_EP1_Duel_WarDrums.mp3",
+	"bgm_warhorse_gallop_chase": "BGM_01_EP1_Explore.mp3",
+	"bgm_stage1_action": "BGM_01_EP1_Explore.mp3",
+	"bgm_blacksmith_hearth_ambience": "sfx_torch_fire_crackle.wav",
+	"bgm_camp_ambient": "bgm_hub_military_camp.ogg",
+	"sfx_rooster_crow_start": "sfx_bird_flock_scatter.wav",
+	"sfx_referee_whistle_drumroll": "SFX_10_War_Drum_Intro.mp3",
+	"sfx_wing_flap_whoosh": "sfx_bird_flock_scatter.wav",
+	"sfx_spur_clash_impact": "SFX_08_Sword_Clash_Cinema.mp3",
+	"sfx_crit_hit": "sfx_hit_flesh_armor.wav",
+	"sfx_village_crowd_cheer": "sfx_thai_victory_fanfare_and_gong.wav",
+	"sfx_horse_neigh_confirm": "sfx_armor_equip_clink.wav",
+	"sfx_hoofbeats_dirt_loop": "sfx_ladder_wood_step.wav",
+	"sfx_horse_jump_whoosh": "sfx_gs_swing_heavy1.wav",
+	"sfx_cloth_wind_duck": "sfx_twin_flurry_slash.wav",
+	"sfx_daab_rope_cut_cheer": "sfx_twin_xslash_finisher.wav",
+	"sfx_sword_slash_hit": "sfx_twin_flurry_slash.wav",
+	"sfx_bamboo_crash_thud": "sfx_prop_woodbarrel_smash.wav",
+	"sfx_block_heavy": "sfx_shield_block_bronze.wav",
+	"sfx_fire_bellows_roar": "sfx_torch_fire_crackle.wav",
+	"sfx_anvil_clang_golden_ring": "sfx_forge_anvil_craft.wav",
+	"sfx_anvil_clang_solid": "sfx_forge_anvil_craft.wav",
+	"sfx_metal_hit": "sfx_armor_equip_clink.wav",
+	"sfx_anvil_dull_thud": "sfx_prop_woodbarrel_smash.wav",
+	"sfx_whiff": "sfx_gs_swing_heavy1.wav",
+	"sfx_hot_blade_water_hiss_steam": "sfx_water_fall_splash.wav",
+	"sfx_enchanted_daab_chime": "sfx_forge_upgrade_chime.wav"
+}
+var _mg_audio_map: Dictionary = {}
+
+
+func _ensure_mg_audio_map() -> void:
+	if not _mg_audio_map.is_empty():
+		return
+	if FileAccess.file_exists(MINIGAME_AUDIO_MAP_PATH):
+		var f := FileAccess.open(MINIGAME_AUDIO_MAP_PATH, FileAccess.READ)
+		if f:
+			var parsed = JSON.parse_string(f.get_as_text())
+			f.close()
+			if typeof(parsed) == TYPE_DICTIONARY:
+				_mg_audio_map = parsed
+
+
+func play_minigame_bgm(minigame_id: String) -> void:
+	_ensure_mg_audio_map()
+	var sec: Dictionary = _mg_audio_map.get(minigame_id, {})
+	var bgm_info: Dictionary = sec.get("bgm_loop", {})
+	var sfx_id := str(bgm_info.get("id", ""))
+	var fb_id := str(bgm_info.get("fallback", ""))
+	var real_file: String = MINIGAME_SFX_REAL_MAP.get(sfx_id, MINIGAME_SFX_REAL_MAP.get(fb_id, "BGM_01_EP1_Explore.mp3"))
+	play_bgm(real_file, -8.0)
+
+
+func play_minigame_trigger(minigame_id: String, event_name: String) -> void:
+	_ensure_mg_audio_map()
+	var sec: Dictionary = _mg_audio_map.get(minigame_id, {})
+	var triggers: Array = sec.get("triggers", [])
+	var real_file := "sfx_twin_flurry_slash.wav"
+	var pitch := 1.0
+	for t in triggers:
+		if str(t.get("event", "")) == event_name:
+			var sfx_id := str(t.get("sfx_id", ""))
+			var fb_id := str(t.get("fallback", ""))
+			real_file = MINIGAME_SFX_REAL_MAP.get(sfx_id, MINIGAME_SFX_REAL_MAP.get(fb_id, "sfx_twin_flurry_slash.wav"))
+			var pv := float(t.get("pitch_var", 0.0))
+			if pv > 0.0:
+				pitch = randf_range(1.0 - pv, 1.0 + pv)
+			break
+	play_sfx(real_file, -2.0, pitch)
+

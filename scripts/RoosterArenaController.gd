@@ -234,6 +234,8 @@ func start_round() -> void:
 	summary_panel.visible = false
 	banner_lbl.text = "เวทีตีไก่ฝึกซ้อม: %s VS %s (0 Silver / 0 EXP)" % [left_rooster["name_th"], right_rooster["name_th"]]
 
+	Stage1Audio.play_minigame_bgm(MINIGAME_ID)
+	Stage1Audio.play_minigame_trigger(MINIGAME_ID, "intro_banner")
 	if ThaiLegendBridge:
 		ThaiLegendBridge.emit_minigame_start(MINIGAME_ID, active_run_ref, {"leftBreed": left_rooster["id"], "rightBreed": right_rooster["id"]})
 

@@ -1,0 +1,43 @@
+{
+  "spec_version": "1.0_FORGE_FIRE_1TO1",
+  "project": "THAI_LEGEND",
+  "minigame_id": "MG_FORGE_FIRE",
+  "display_name_th": "ตีดาบไฟอาคมหน้าทั่งตาลุงตีดาบ (FIRE FORGE)",
+  "unlock_condition": "Camp Hub after clearing Stage 1 (A+B locked spec)",
+  "updated_at": "2026-12-19T22:34:00+07:00",
+  "roadmap_5_stages": [
+    "1. โรงตีเหล็กในค่าย (Camp Blacksmith Hearth + Glowing Anvil)",
+    "2. เลือกอาวุธและวัตถุดิบ (Select Weapon Tier + Verify Tamlueng/Ore via CORE08)",
+    "3. ตีค้อน 3 จังหวะ (3-Strike Heat Timing Gauge: Red=MISS, Orange=GOOD, Gold=PERFECT)",
+    "4. ชุบน้ำอาคม (Tap Water Quench Button on Peak Glow -> Steam Burst + Chime)",
+    "5. หน้าสรุปผลอัปเกรด (Grade FAIL/GOOD/PERFECT + Atomic eventRefId Grant via CORE08)"
+  ],
+  "camera_zoom_spec": {
+    "hearth_overview": {"zoom": 1.0, "usage": "Weapon selection & completion reveal"},
+    "anvil_strike_closeup": {"zoom": 1.18, "hitstop_ms": 45, "micro_shake_px": 5, "usage": "Triggers on PERFECT golden anvil strike + spark burst"},
+    "quench_steam_focus": {"zoom": 1.12, "usage": "Water bucket quench + white steam burst"}
+  },
+  "gameplay_mechanics": {
+    "duration_sec": [15, 25],
+    "strike_count": 3,
+    "gauge_zones": {
+      "perfect_gold_center": {"width_pct": 16, "score": 100, "vfx": "golden_sparks_hitstop_45ms"},
+      "good_orange_mid": {"width_pct": 34, "score": 60, "vfx": "orange_sparks_hitstop_25ms"},
+      "miss_red_outer": {"width_pct": 50, "score": 0, "vfx": "dull_clank_smoke"}
+    },
+    "quench_phase": "Single tap on ui_btn_water_quench within 1.5s after 3rd strike to lock enchanted blade bonus",
+    "grade_thresholds": {"PERFECT": ">= 260 pts + Quench", "GOOD": "140-259 pts", "FAIL": "< 140 pts"}
+  },
+  "economy_and_core08_rules": {
+    "single_writer": "CORE08_Q1_LOCKED_WIP ONLY (never mutate Tamlueng/Silver or weapon tier locally)",
+    "atomic_event_ref_id": true,
+    "anti_farm_rule": "Deducts Tamlueng/ore atomically; grants weapon tier/enchant bonus ONLY without stacking Silver farm caps"
+  },
+  "master_assets_drive_links": {
+    "NPC_Blacksmith_Forge_Action_Sheet.png": "https://drive.google.com/file/d/1VniOiP0_SbiSdjJSusPF8ZYni4ASY_Cp/view?usp=drivesdk",
+    "NPC_Blacksmith_Forge_Action_Sheet_atlas.json": "https://drive.google.com/file/d/1sVAtrgpIICB7Zf1sUSzfehijk_ifi2Ol/view?usp=drivesdk",
+    "UI_11_FireForge_TimingGauge_Sheet.png": "https://drive.google.com/file/d/1flCDP7Erih_MZCkWbGnIlY5nvuu75dny/view?usp=drivesdk",
+    "UI_11_FireForge_TimingGauge_Sheet_atlas.json": "https://drive.google.com/file/d/11BvCusiNd193zq_HyvHWKj75VThtko8y/view?usp=drivesdk",
+    "MINIGAMES_AUDIO_TRIGGER_MAP.json": "https://drive.google.com/file/d/1xPaygYy9ZHMWdfZy2LiFpl86ZwWgvXOv/view?usp=drivesdk"
+  }
+}

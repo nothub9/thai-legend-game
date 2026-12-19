@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "image": "NPC_Blacksmith_Forge_Action_Sheet.png",
+    "size": {
+      "w": 1344,
+      "h": 756
+    },
+    "minigame_id": "MG_FORGE_FIRE",
+    "qa_status": "PASS",
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "frames": {
+    "forge_raise_hammer": {
+      "x": 217,
+      "y": 17,
+      "w": 316,
+      "h": 350,
+      "pivot_x": 158,
+      "pivot_y": 350
+    },
+    "forge_slam_sparks": {
+      "x": 813,
+      "y": 78,
+      "w": 349,
+      "h": 290,
+      "pivot_x": 174,
+      "pivot_y": 290
+    },
+    "forge_quench_steam": {
+      "x": 217,
+      "y": 453,
+      "w": 362,
+      "h": 287,
+      "pivot_x": 181,
+      "pivot_y": 287
+    },
+    "forge_hold_enchanted_daab": {
+      "x": 823,
+      "y": 384,
+      "w": 311,
+      "h": 359,
+      "pivot_x": 156,
+      "pivot_y": 359
+    }
+  }
+}

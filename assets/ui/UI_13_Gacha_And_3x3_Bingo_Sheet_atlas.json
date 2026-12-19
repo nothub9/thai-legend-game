@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "image": "UI_13_Gacha_And_3x3_Bingo_Sheet.png",
+    "size": {
+      "w": 1344,
+      "h": 756
+    },
+    "qa_status": "PASS",
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "frames": {
+    "gacha_shrine_machine": {
+      "x": 217,
+      "y": 21,
+      "w": 301,
+      "h": 403,
+      "pivot_x": 150,
+      "pivot_y": 202
+    },
+    "gacha_capsule_and_ticket": {
+      "x": 769,
+      "y": 77,
+      "w": 384,
+      "h": 347,
+      "pivot_x": 192,
+      "pivot_y": 174
+    },
+    "amu_takrut_tongkham": {
+      "x": 201,
+      "y": 424,
+      "w": 357,
+      "h": 281,
+      "pivot_x": 178,
+      "pivot_y": 140
+    },
+    "ayutthaya_bingo_3x3_board": {
+      "x": 804,
+      "y": 424,
+      "w": 316,
+      "h": 302,
+      "pivot_x": 158,
+      "pivot_y": 151
+    }
+  }
+}
