@@ -1,0 +1,66 @@
+{
+  "asset_id": "ENM_Rooster_Thai2Breeds_Sheet",
+  "mode_id": "MG_COCKFIGHT_TRAIN",
+  "z_index": 20,
+  "image": "ENM_Rooster_Thai2Breeds_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "breed1_gold_idle": {
+      "x": 54,
+      "y": 47,
+      "w": 347,
+      "h": 322,
+      "facing": "RIGHT (+X)",
+      "pivot_x": 228,
+      "pivot_y": 363
+    },
+    "breed1_gold_kick": {
+      "x": 459,
+      "y": 42,
+      "w": 415,
+      "h": 300,
+      "facing": "RIGHT (+X)",
+      "pivot_x": 666,
+      "pivot_y": 336
+    },
+    "breed1_gold_hitshock": {
+      "x": 933,
+      "y": 55,
+      "w": 341,
+      "h": 311,
+      "facing": "RIGHT (+X)",
+      "pivot_x": 1104,
+      "pivot_y": 360
+    },
+    "breed2_teal_idle": {
+      "x": 84,
+      "y": 407,
+      "w": 345,
+      "h": 322,
+      "facing": "LEFT (-X)",
+      "pivot_x": 256,
+      "pivot_y": 723
+    },
+    "breed2_teal_kick": {
+      "x": 482,
+      "y": 403,
+      "w": 403,
+      "h": 320,
+      "facing": "LEFT (-X)",
+      "pivot_x": 684,
+      "pivot_y": 717
+    },
+    "breed2_teal_hitshock": {
+      "x": 936,
+      "y": 411,
+      "w": 359,
+      "h": 312,
+      "facing": "LEFT (-X)",
+      "pivot_x": 1116,
+      "pivot_y": 717
+    }
+  }
+}

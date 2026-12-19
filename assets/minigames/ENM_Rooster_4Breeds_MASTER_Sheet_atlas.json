@@ -1,0 +1,52 @@
+{
+  "asset_id": "ENM_Rooster_4Breeds_MASTER_Sheet",
+  "mode_id": "MG_COCKFIGHT_TRAIN",
+  "z_index": 20,
+  "image": "ENM_Rooster_4Breeds_MASTER_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "ROOSTER_01_PHAYA_PHLOENG": {
+      "x": 152,
+      "y": 25,
+      "w": 420,
+      "h": 349,
+      "facing": "RIGHT (+X)",
+      "name_th": "พญาเพลิง (แดง-ทอง / สง่างาม)",
+      "pivot_x": 362,
+      "pivot_y": 368
+    },
+    "ROOSTER_02_DAM_THAMIL": {
+      "x": 785,
+      "y": 45,
+      "w": 382,
+      "h": 330,
+      "facing": "LEFT (-X)",
+      "name_th": "ดำทมิฬ (ดำ-น้ำเงิน / สุขุม)",
+      "pivot_x": 976,
+      "pivot_y": 369
+    },
+    "ROOSTER_03_KHAO_MONGKHON": {
+      "x": 175,
+      "y": 384,
+      "w": 378,
+      "h": 358,
+      "facing": "RIGHT (+X)",
+      "name_th": "ขาวมงคล (ขาว-ทอง / อ่อนช้อย)",
+      "pivot_x": 364,
+      "pivot_y": 736
+    },
+    "ROOSTER_04_THONG_PHAYAK": {
+      "x": 790,
+      "y": 406,
+      "w": 387,
+      "h": 334,
+      "facing": "LEFT (-X)",
+      "name_th": "ทองพยัคฆ์ (ทอง-เขียว / ขี้เล่น)",
+      "pivot_x": 984,
+      "pivot_y": 734
+    }
+  }
+}

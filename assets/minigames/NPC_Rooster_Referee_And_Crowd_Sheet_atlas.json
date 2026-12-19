@@ -1,0 +1,47 @@
+{
+  "asset_id": "NPC_Rooster_Referee_And_Crowd_Sheet",
+  "mode_id": "MG_COCKFIGHT_TRAIN",
+  "image": "NPC_Rooster_Referee_And_Crowd_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "NPC_REFEREE_FLAG_UP": {
+      "x": 189,
+      "y": 21,
+      "w": 326,
+      "h": 345,
+      "z_index": 20,
+      "pivot_x": 352,
+      "pivot_y": 360
+    },
+    "NPC_REFEREE_HORN_GONG": {
+      "x": 832,
+      "y": 69,
+      "w": 307,
+      "h": 296,
+      "z_index": 20,
+      "pivot_x": 986,
+      "pivot_y": 359
+    },
+    "NPC_DRUMMER_GLONG_YAO": {
+      "x": 264,
+      "y": 408,
+      "w": 237,
+      "h": 327,
+      "z_index": 15,
+      "pivot_x": 382,
+      "pivot_y": 729
+    },
+    "NPC_VILLAGER_CROWD_3X": {
+      "x": 792,
+      "y": 408,
+      "w": 387,
+      "h": 328,
+      "z_index": 15,
+      "pivot_x": 986,
+      "pivot_y": 730
+    }
+  }
+}

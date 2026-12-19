@@ -1,0 +1,84 @@
+{
+  "asset_id": "HERO_Horse_6Breeds_MASTER_Sheet",
+  "mode_id": "MG_HORSE_RESCUE",
+  "z_index": 30,
+  "image": "HERO_Horse_6Breeds_MASTER_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "HORSE_01_CHAO_THONGDEE": {
+      "x": 25,
+      "y": 70,
+      "w": 407,
+      "h": 288,
+      "facing": "RIGHT (+X)",
+      "name_th": "เจ้าทองดี",
+      "base_energy_sec": 90.0,
+      "perk": "Starter",
+      "pivot_x": 228,
+      "pivot_y": 350
+    },
+    "HORSE_02_CHAO_MEKHA": {
+      "x": 459,
+      "y": 60,
+      "w": 437,
+      "h": 297,
+      "facing": "RIGHT (+X)",
+      "name_th": "เจ้าเมฆา",
+      "base_energy_sec": 96.0,
+      "perk": "Jump +2%",
+      "pivot_x": 678,
+      "pivot_y": 349
+    },
+    "HORSE_03_CHAO_THAMIL": {
+      "x": 896,
+      "y": 67,
+      "w": 398,
+      "h": 291,
+      "facing": "RIGHT (+X)",
+      "name_th": "เจ้าทมิฬ",
+      "base_energy_sec": 96.0,
+      "perk": "Speed +2%",
+      "pivot_x": 1095,
+      "pivot_y": 350
+    },
+    "HORSE_04_ACHA_RUNG": {
+      "x": 27,
+      "y": 418,
+      "w": 405,
+      "h": 289,
+      "facing": "RIGHT (+X)",
+      "name_th": "อาชารุ้ง",
+      "base_energy_sec": 102.0,
+      "perk": "Magnet +12%",
+      "pivot_x": 230,
+      "pivot_y": 699
+    },
+    "HORSE_05_ACHA_WAYU": {
+      "x": 451,
+      "y": 411,
+      "w": 445,
+      "h": 296,
+      "facing": "RIGHT (+X)",
+      "name_th": "อาชาวายุ",
+      "base_energy_sec": 102.0,
+      "perk": "Speed +4%",
+      "pivot_x": 674,
+      "pivot_y": 699
+    },
+    "HORSE_06_ACHA_THEWA": {
+      "x": 896,
+      "y": 401,
+      "w": 396,
+      "h": 306,
+      "facing": "RIGHT (+X)",
+      "name_th": "อาชาเทวะ",
+      "base_energy_sec": 112.5,
+      "perk": "Stamina Save 4% / Jump +3%",
+      "pivot_x": 1094,
+      "pivot_y": 699
+    }
+  }
+}

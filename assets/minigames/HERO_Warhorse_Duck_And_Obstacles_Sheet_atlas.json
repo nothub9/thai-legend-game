@@ -1,0 +1,51 @@
+{
+  "asset_id": "HERO_Warhorse_Duck_And_Obstacles_Sheet",
+  "mode_id": "MG_HORSE_RESCUE",
+  "image": "HERO_Warhorse_Duck_And_Obstacles_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "HERO_WARHORSE_DUCK_POSE": {
+      "x": 61,
+      "y": 46,
+      "w": 588,
+      "h": 332,
+      "z_index": 30,
+      "role": "RIGHT (+X)",
+      "pivot_x": 355,
+      "pivot_y": 372
+    },
+    "NPC_HOSTAGE_VILLAGER_WAVE": {
+      "x": 867,
+      "y": 72,
+      "w": 269,
+      "h": 302,
+      "z_index": 20,
+      "role": "FRONT",
+      "pivot_x": 1002,
+      "pivot_y": 368
+    },
+    "OBS_BAMBOO_BARRICADE_JUMP": {
+      "x": 149,
+      "y": 378,
+      "w": 430,
+      "h": 351,
+      "z_index": 10,
+      "role": "LOW_OBSTACLE",
+      "pivot_x": 364,
+      "pivot_y": 723
+    },
+    "OBS_WOODEN_GATE_DUCK": {
+      "x": 757,
+      "y": 404,
+      "w": 484,
+      "h": 322,
+      "z_index": 15,
+      "role": "OVERHEAD_OBSTACLE",
+      "pivot_x": 999,
+      "pivot_y": 720
+    }
+  }
+}

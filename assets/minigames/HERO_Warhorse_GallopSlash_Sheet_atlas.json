@@ -1,0 +1,45 @@
+{
+  "asset_id": "HERO_Warhorse_GallopSlash_Sheet",
+  "mode_id": "MG_HORSE_RESCUE",
+  "facing": "RIGHT (+X)",
+  "z_index": 30,
+  "image": "HERO_Warhorse_GallopSlash_Sheet.png",
+  "sheet_size": {
+    "w": 1344,
+    "h": 756
+  },
+  "frames": {
+    "gallop_01": {
+      "x": 100,
+      "y": 41,
+      "w": 468,
+      "h": 337,
+      "pivot_x": 334,
+      "pivot_y": 370
+    },
+    "gallop_02": {
+      "x": 757,
+      "y": 31,
+      "w": 447,
+      "h": 324,
+      "pivot_x": 980,
+      "pivot_y": 347
+    },
+    "jump_01": {
+      "x": 127,
+      "y": 378,
+      "w": 413,
+      "h": 364,
+      "pivot_x": 334,
+      "pivot_y": 734
+    },
+    "slash_01": {
+      "x": 750,
+      "y": 407,
+      "w": 493,
+      "h": 318,
+      "pivot_x": 996,
+      "pivot_y": 717
+    }
+  }
+}

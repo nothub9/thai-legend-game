@@ -332,6 +332,14 @@ func _build_ui_hud() -> void:
 	btn_map.text = "เปิดแผนที่สมุดข่อย (UI_15)"
 	btn_map.pressed.connect(func(): _toggle_world_map(true))
 	row3.add_child(btn_map)
+	var btn_rooster := Button.new()
+	btn_rooster.text = "เวทีตีไก่ (ROOSTER)"
+	btn_rooster.pressed.connect(func(): _open_minigame("ROOSTER"))
+	row3.add_child(btn_rooster)
+	var btn_horse := Button.new()
+	btn_horse.text = "ขี่ม้าศึก (HORSE)"
+	btn_horse.pressed.connect(func(): _open_minigame("HORSE"))
+	row3.add_child(btn_horse)
 
 	# World Map Overlay (UI_15_Ayutthaya_WorldMap_Board.webp)
 	world_map_panel = PanelContainer.new()
@@ -1024,9 +1032,56 @@ func _show_toast(msg: String) -> void:
 	toast_timer = 3.2
 
 
-# --- Automated QA_16 Live Engine Verification Hook ---
+var active_minigame: Node = null
+
+
+func _open_minigame(kind: String) -> void:
+	if is_instance_valid(active_minigame):
+		active_minigame.queue_free()
+	ui_layer.visible = false
+	world_root.visible = false
+	if kind == "ROOSTER":
+		var mg := RoosterArenaController.new()
+		mg.minigame_closed.connect(_on_minigame_closed)
+		add_child(mg)
+		active_minigame = mg
+	else:
+		var mg := HorseRescueController.new()
+		mg.minigame_closed.connect(_on_minigame_closed)
+		add_child(mg)
+		active_minigame = mg
+
+
+func _on_minigame_closed() -> void:
+	active_minigame = null
+	world_root.visible = true
+	ui_layer.visible = true
+	cam.make_current()
+
+
+# --- Automated QA_16 / QA_17 / QA_18 Live Engine Verification Hook ---
 func _on_qa_command(cmd: String, args: Dictionary) -> void:
+	if cmd == "open_rooster":
+		_open_minigame("ROOSTER")
+		return
+	elif cmd == "rooster_fight":
+		if active_minigame is RoosterArenaController:
+			var r: RoosterArenaController = active_minigame
+			r.elapsed = 8.0
+			r._act_strike()
+		return
+	elif cmd == "open_horse":
+		_open_minigame("HORSE")
+		return
+	elif cmd == "horse_run":
+		if active_minigame is HorseRescueController:
+			var h: HorseRescueController = active_minigame
+			h._start_run()
+		return
 	if cmd == "set_panel":
+		if is_instance_valid(active_minigame):
+			active_minigame.queue_free()
+			_on_minigame_closed()
 		var idx := int(args.get("panel", 1))
 		cutscene_panel.visible = false
 		cutin_bar.visible = false

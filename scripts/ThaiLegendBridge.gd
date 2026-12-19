@@ -13,7 +13,7 @@ signal combat_swap_lock_changed(is_locked: bool)
 signal qa_command_received(cmd: String, args: Dictionary)
 
 const BRIDGE_VERSION := "1.1.0"
-const BUILD_VERSION := "v07_PKG1_WIP"
+const BUILD_VERSION := "v07_PKG2_WIP"
 const STAGE_ID := "EP1_1_1"
 const STANDALONE_SAVE_PATH := "user://thai_legend_standalone_v06.json"
 
@@ -411,6 +411,36 @@ func request_return_to_camp(outcome: String = "") -> void:
 	}, "EXIT_" + final_out)
 	if not connected_to_camp:
 		_run_active = false
+
+
+func emit_minigame_start(minigame_id: String, run_ref: String, extra: Dictionary = {}) -> void:
+	var payload := {
+		"eventRefId": "%s:MINIGAME_START:%s" % [run_ref, minigame_id],
+		"minigameId": minigame_id,
+		"playerId": str(hero_info.get("id", "H01")),
+		"refKey": run_ref
+	}
+	for k in extra.keys():
+		payload[k] = extra[k]
+	emit_bridge_event("MINIGAME_START", payload, run_ref)
+
+
+func emit_minigame_result(minigame_id: String, run_ref: String, score: int, duration_sec: float, hostages_rescued: int, extra: Dictionary = {}) -> void:
+	var raw := "%s|%s|%d|%.2f|%d" % [run_ref, minigame_id, score, duration_sec, hostages_rescued]
+	var checksum := raw.sha256_text().substr(0, 16)
+	var payload := {
+		"eventRefId": "%s:MINIGAME_RESULT:%s" % [run_ref, minigame_id],
+		"minigameId": minigame_id,
+		"playerId": str(hero_info.get("id", "H01")),
+		"score": score,
+		"durationSec": snapped(duration_sec, 0.01),
+		"hostagesRescued": hostages_rescued,
+		"clientChecksum": checksum,
+		"refKey": run_ref
+	}
+	for k in extra.keys():
+		payload[k] = extra[k]
+	emit_bridge_event("MINIGAME_RESULT", payload, run_ref)
 
 
 func emit_bridge_event(event_type: String, extra: Dictionary = {}, explicit_ref_key: String = "") -> void:
