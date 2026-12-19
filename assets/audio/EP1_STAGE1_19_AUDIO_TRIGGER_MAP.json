@@ -1,0 +1,29 @@
+{
+  "manifestVersion": "1.0.0",
+  "stageId": "EP1_1_1",
+  "folderDrivePath": "THAI_LEGEND_EP1_Assets/07_Audio_SFX",
+  "sampleRateHz": 44100,
+  "channels": 2,
+  "totalNewFiles": 19,
+  "files": [
+    { "file": "amb_s01_forest_wind_leaves.ogg", "bus": "BGM", "loop": true, "durationSec": 18.00, "trigger": "Play continuously at -8 dB relative in S01 Forest (x = 0..2900); crossfade out entering S02 or Cave T01" },
+    { "file": "sfx_bird_flock_scatter.wav", "bus": "SFX", "loop": false, "durationSec": 1.18, "trigger": "Fire when Hero unleashes Combo 3 finisher in S01 scattering the 5 canopy birds upward" },
+    { "file": "amb_s01_river_waterfall.ogg", "bus": "BGM", "loop": true, "durationSec": 16.00, "trigger": "Spatial distance attenuation around Secret Cave waterfall & Bamboo Raft river (center x = 1620, radius = 580 px)" },
+    { "file": "sfx_water_fall_splash.wav", "bus": "SFX", "loop": false, "durationSec": 1.30, "trigger": "Fire at full volume when player falls into river gap, and at 0.32x gain +1.08x pitch when landing onto Bamboo Raft" },
+    { "file": "amb_t01_cave_echo_drips.ogg", "bus": "BGM", "loop": true, "durationSec": 22.00, "trigger": "Play continuously while inCave == true (T01 Secret Cave beneath waterfall)" },
+    { "file": "amb_boss_storm_rain.ogg", "bus": "BGM", "loop": true, "durationSec": 18.00, "trigger": "Play continuously in Zone 3 Boss Arena (x >= 5680); boost gain +25% when BOSS_03 enters Phase 2" },
+    { "file": "sfx_thunder_crack_rumble.wav", "bus": "SFX", "loop": false, "durationSec": 2.70, "trigger": "Fire synchronized with lightningFlash == 0.28 in Zone 3 Storm Boss Arena" },
+    { "file": "sfx_prop_clayjar_shatter.wav", "bus": "SFX", "loop": false, "durationSec": 0.88, "trigger": "Fire with spatial worldX when breaking non-explosive Clay Jars (PROP_05)" },
+    { "file": "sfx_prop_woodbarrel_smash.wav", "bus": "SFX", "loop": false, "durationSec": 0.96, "trigger": "Fire with spatial worldX when smashing Wood Barrels (PROP_04) or when Crumbling Bridge breaks (state -> broken)" },
+    { "file": "sfx_bridge_wood_creak.wav", "bus": "SFX", "loop": false, "durationSec": 0.88, "trigger": "Fire immediately when player steps onto solid Crumbling Bridge (state -> shaking, 0.85s warning before snap)" },
+    { "file": "sfx_ladder_wood_step.wav", "bus": "SFX", "loop": false, "durationSec": 0.23, "trigger": "Fire every 0.24s while player.climbing == true && abs(player.vy) > 10 on Wooden Ladders (PROP_01)" },
+    { "file": "sfx_torch_fire_crackle.wav", "bus": "SFX", "loop": true, "durationSec": 3.50, "trigger": "Spatial proximity emitter around the 4 War Banners & Fire Braziers (x = 980, 2955, 4795, 5645; radius = 320 px)" },
+    { "file": "sfx_chest_teak_open.wav", "bus": "SFX", "loop": false, "durationSec": 1.48, "trigger": "Fire on opening any of the 3 Teak Treasure Chests (EP1_CHEST_*) or T01 Secret Relic Chest (EP1_RELIC_T01)" },
+    { "file": "sfx_hit_flesh_armor.wav", "bus": "SFX", "loop": false, "durationSec": 0.40, "trigger": "Fire on sword hit against human enemies (Bandit, Spearman, Archer, Shield Soldier, Black Warlord)" },
+    { "file": "sfx_hit_stone_golem_crumble.wav", "bus": "SFX", "loop": false, "durationSec": 0.75, "trigger": "Fire on sword hit or death crumble against stone/clay enemies (ENM_05 Mini Stone Giant, ENM_06 Clay Golem, BOSS_02, BOSS_03)" },
+    { "file": "sfx_hero_hurt_and_lowhp.wav", "bus": "SFX", "loop": false, "durationSec": 1.18, "trigger": "Fire when Hero takes damage (hurtPlayer); includes warrior impact grunt + double low-HP heartbeat warning" },
+    { "file": "sfx_boss03_stoneking_roar.wav", "bus": "SFX", "loop": false, "durationSec": 2.95, "trigger": "Fire on BOSS_03_StoneKing arena awakening, Phase 2 chest-armor revival burst, and final defeat collapse (pitch 0.88x on death)" },
+    { "file": "sfx_boss03_palm_scrape_and_spikes.wav", "bus": "SFX", "loop": false, "durationSec": 1.70, "trigger": "Play slice 0.00..0.82s for BOSS_03 Move 2 Palm Sweep, and slice 0.75..1.70s for BOSS_03 Move 3 Claw Earth-Pierce Spikes" },
+    { "file": "sfx_thai_victory_fanfare_and_gong.wav", "bus": "SFX", "loop": false, "durationSec": 6.85, "trigger": "Fire opening bronze gong on Boss K.O. and full 6.85s Glong Sabat Chai + Ranad + Khlui fanfare on EP1 CLEAR Victory Scorecard" }
+  ]
+}

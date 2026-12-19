@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.1.0",
+  "gameBuildVersion": "v05_LOCKED",
+  "projectCode": "THAI_LEGEND_MASTER",
+  "stageId": "EP1_1_1",
+  "stageNameTh": "บทที่ 1 : เงามืดแห่งป่าศิลา",
+  "authoritySplit": {
+    "centralDevOwns": [
+      "บัญชีผู้เล่นและสกุลเงิน (ตำลึง / วัตถุดิบ)",
+      "สูตรราคาตีบวก โอกาสสำเร็จ 100% และการหักทรัพยากรโรงตีศาสตรา CORE08",
+      "คลังไอเทมถาวร จำนวนยาฟื้นเลือดและยาปราณจริง",
+      "การคำนวณค่าพลังสุทธิ (Net Stats: HP, SP, EX, ATK, DEF, แต้มสถานะ)",
+      "การตรวจ eventRefId / refKey กันปั๊มรางวัลซ้ำ และการคำนวณจ่ายรางวัลเมื่อจบด่าน/กลับค่ายหลวง"
+    ],
+    "gameRuntimeOwns": [
+      "ภาพ ฉากด่านและฉากเดิน 2D ค่าย/ตลาด ตัวละคร 15-Part Rig Motion คอมโบ และความลื่น 60 FPS",
+      "การเปลี่ยนรูปลักษณ์อาวุธทั้ง 4 สาย (H01..H04) ชุดอาชีพ แฟชั่น การ์ดธาตุ และเอฟเฟกต์ตีบวก 5 ช่วง (+0 ถึง +10)",
+      "การล็อกห้ามสลับอาวุธ/ชุด/วิชาระหว่างต่อสู้ (Combat Swap Lock)",
+      "การส่งเหตุการณ์จริงพร้อมรหัสอ้างอิง (eventRefId / refKey) กลับระบบกลางผ่าน ThaiLegendBridge โดยไม่เสกยาหรือบวกแต้มเอง"
+    ]
+  },
+  "heroCatalog": {
+    "H01": {
+      "weaponLine": "ดาบโค้งไทยมือเดียว (Single Thai Daab — รองรับรหัสเดิมของ DEV 100%)",
+      "weaponClass": "DAAB",
+      "status": "ACTIVE_EP1_AND_PHASE2A",
+      "careerTiers": [
+        { "careerTier": "TRAINEE", "minLevel": 1, "nameTh": "ฝึกหัด", "outfitId": "TRAINEE" },
+        { "careerTier": "WARRIOR", "minLevel": 20, "nameTh": "นักรบ", "outfitId": "WARRIOR" },
+        { "careerTier": "MASTER", "minLevel": 40, "nameTh": "ปรมาจารย์", "outfitId": "MASTER" }
+      ]
+    },
+    "H02": {
+      "weaponLine": "ดาบคู่สองมืออยุธยา (Dual Thai Twin-Swords)",
+      "weaponClass": "TWINSWORDS",
+      "status": "PHASE_2B"
+    },
+    "H03": {
+      "weaponLine": "ดาบใหญ่ศึกอยุธยา (Heavy Two-Handed Greatsword)",
+      "weaponClass": "GREATSWORD",
+      "status": "ACTIVE_PHASE2A"
+    },
+    "H04": {
+      "weaponLine": "ดาบและโล่สำริดกนก (Sword & Bronze Round Shield)",
+      "weaponClass": "SWORD_SHIELD",
+      "status": "PHASE_2B"
+    }
+  },
+  "weaponCatalogH01": [
+    { "id": "WEP_H01_TRAINEE", "weaponClass": "DAAB", "category": "CAREER", "minLevel": 1, "nameTh": "ดาบฝึกหัด", "defaultRarity": "COMMON" },
+    { "id": "WEP_H01_WARRIOR", "weaponClass": "DAAB", "category": "CAREER", "minLevel": 20, "nameTh": "ดาบนักรบ", "defaultRarity": "REFINED" },
+    { "id": "WEP_H01_MASTER", "weaponClass": "DAAB", "category": "CAREER", "minLevel": 40, "nameTh": "ดาบปรมาจารย์", "defaultRarity": "PRECIOUS" },
+    { "id": "WEP_H01_TEST_COMMON", "weaponClass": "DAAB", "category": "RARITY_TEST", "minLevel": 1, "nameTh": "ดาบทดสอบสามัญ", "defaultRarity": "COMMON" },
+    { "id": "WEP_H01_TEST_REFINED", "weaponClass": "DAAB", "category": "RARITY_TEST", "minLevel": 1, "nameTh": "ดาบทดสอบประณีต", "defaultRarity": "REFINED" },
+    { "id": "WEP_H01_TEST_RARE", "weaponClass": "DAAB", "category": "RARITY_TEST", "minLevel": 1, "nameTh": "ดาบทดสอบหายาก", "defaultRarity": "RARE" },
+    { "id": "WEP_H01_TEST_PRECIOUS", "weaponClass": "DAAB", "category": "RARITY_TEST", "minLevel": 1, "nameTh": "ดาบทดสอบล้ำค่า", "defaultRarity": "PRECIOUS" }
+  ],
+  "weaponCatalogPhase2": [
+    { "id": "WEP_H03_TRAINEE", "heroId": "H03", "weaponClass": "GREATSWORD", "category": "CAREER", "minLevel": 1, "nameTh": "ดาบใหญ่ฝึกหัด", "defaultRarity": "COMMON", "spriteSheet": "WEP_02_Greatsword_Tiers3.png" },
+    { "id": "WEP_H03_WARRIOR", "heroId": "H03", "weaponClass": "GREATSWORD", "category": "CAREER", "minLevel": 20, "nameTh": "ดาบใหญ่นักรบ", "defaultRarity": "REFINED", "spriteSheet": "WEP_02_Greatsword_Tiers3.png" },
+    { "id": "WEP_H03_MASTER", "heroId": "H03", "weaponClass": "GREATSWORD", "category": "CAREER", "minLevel": 40, "nameTh": "ดาบใหญ่ปรมาจารย์", "defaultRarity": "PRECIOUS", "spriteSheet": "WEP_02_Greatsword_Tiers3.png" },
+    { "id": "WEP_H04_TRAINEE", "heroId": "H04", "weaponClass": "SWORD_SHIELD", "category": "CAREER", "minLevel": 1, "nameTh": "ดาบโล่สำริดฝึกหัด", "defaultRarity": "COMMON", "spriteSheet": "WEP_03_BronzeShield_Tiers3.png" },
+    { "id": "WEP_H04_WARRIOR", "heroId": "H04", "weaponClass": "SWORD_SHIELD", "category": "CAREER", "minLevel": 20, "nameTh": "ดาบโล่สำริดนักรบ", "defaultRarity": "REFINED", "spriteSheet": "WEP_03_BronzeShield_Tiers3.png" },
+    { "id": "WEP_H04_MASTER", "heroId": "H04", "weaponClass": "SWORD_SHIELD", "category": "CAREER", "minLevel": 40, "nameTh": "ดาบโล่สำริดปรมาจารย์", "defaultRarity": "PRECIOUS", "spriteSheet": "WEP_03_BronzeShield_Tiers3.png" },
+    { "id": "WEP_H02_TRAINEE", "heroId": "H02", "weaponClass": "TWINSWORDS", "category": "CAREER", "minLevel": 1, "nameTh": "ดาบคู่ฝึกหัด", "defaultRarity": "COMMON", "spriteSheet": "WEP_04_TwinSwords_Tiers3.png" },
+    { "id": "WEP_H02_WARRIOR", "heroId": "H02", "weaponClass": "TWINSWORDS", "category": "CAREER", "minLevel": 20, "nameTh": "ดาบคู่นักรบ", "defaultRarity": "REFINED", "spriteSheet": "WEP_04_TwinSwords_Tiers3.png" },
+    { "id": "WEP_H02_MASTER", "heroId": "H02", "weaponClass": "TWINSWORDS", "category": "CAREER", "minLevel": 40, "nameTh": "ดาบคู่ปรมาจารย์", "defaultRarity": "PRECIOUS", "spriteSheet": "WEP_04_TwinSwords_Tiers3.png" }
+  ],
+  "rarityCatalog": [
+    { "id": "COMMON", "nameTh": "สามัญ", "upgradeCostMultiplier": 1.0, "colorHex": "#94a3b8", "status": "OPEN" },
+    { "id": "REFINED", "nameTh": "ประณีต", "upgradeCostMultiplier": 1.5, "colorHex": "#22c55e", "status": "OPEN" },
+    { "id": "RARE", "nameTh": "หายาก", "upgradeCostMultiplier": 2.0, "colorHex": "#38bdf8", "status": "OPEN" },
+    { "id": "PRECIOUS", "nameTh": "ล้ำค่า", "upgradeCostMultiplier": 3.0, "colorHex": "#a855f7", "status": "OPEN" },
+    { "id": "LEGENDARY", "nameTh": "ตำนาน", "upgradeCostMultiplier": null, "colorHex": "#f59e0b", "status": "FUTURE" },
+    { "id": "MYTHIC", "nameTh": "มหาตำนาน", "upgradeCostMultiplier": null, "colorHex": "#ef4444", "status": "FUTURE" }
+  ],
+  "weaponPlusFxBrackets": [
+    { "plusRange": [0, 0], "stage": 0, "effectNameTh": "ดาบปกติ", "maxBonusPctInBracket": 0 },
+    { "plusRange": [1, 3], "stage": 1, "effectNameTh": "ประกายโลหะ", "maxBonusPctInBracket": 6 },
+    { "plusRange": [4, 6], "stage": 2, "effectNameTh": "แสงตามคมดาบ", "maxBonusPctInBracket": 15 },
+    { "plusRange": [7, 9], "stage": 3, "effectNameTh": "พลังงานรอบอาวุธ", "maxBonusPctInBracket": 26 },
+    { "plusRange": [10, 10], "stage": 4, "effectNameTh": "ประกายสมบูรณ์", "maxBonusPctInBracket": 30 }
+  ],
+  "fashionOverrideCatalog": [
+    { "id": "ROYAL_GOLD", "nameTh": "แฟชั่น : ราชองครักษ์ทอง", "affectsStats": false, "affectsHitbox": false },
+    { "id": "NIGHT_SHADOW", "nameTh": "แฟชั่น : เงาราตรี", "affectsStats": false, "affectsHitbox": false },
+    { "id": "WHITE_TIGER", "nameTh": "แฟชั่น : พยัคฆ์ขาวสยาม", "affectsStats": false, "affectsHitbox": false }
+  ],
+  "elementCardCatalog": [
+    { "element": "earth", "nameTh": "การ์ดธาตุดิน (ปราณปฐพี)" },
+    { "element": "water", "nameTh": "การ์ดธาตุน้ำ (ปราณวารี)" },
+    { "element": "wind", "nameTh": "การ์ดธาตุลม (ปราณวายุ)" },
+    { "element": "fire", "nameTh": "การ์ดธาตุไฟ (ปราณอัคคี)" },
+    { "element": "thunder", "nameTh": "การ์ดธาตุสายฟ้า (ปราณอัสนี)" },
+    { "element": "light", "nameTh": "การ์ดธาตุแสง (ปราณสุริยัน)" },
+    { "element": "dark", "nameTh": "การ์ดธาตุมืด (ปราณอนธการ)" },
+    { "element": "none", "nameTh": "ไม่ติดตั้งการ์ดธาตุ (ใบดาบเหล็กสะอาด)" }
+  ],
+  "amuletCatalog": [
+    { "id": "AMU_TAKRUT_TONGKHAM", "nameTh": "ตะกรุดทองคำ", "combatEffect": "สร้างเกราะอาคมลดแรงปะทะตามค่าที่ระบบกลางส่งมา" },
+    { "id": "AMU_LEKLAI_SIAM", "nameTh": "เหล็กไหลสยาม", "combatEffect": "เสริมปราณเหล็กไหลในการปะทะระยะประชิดโดยไม่บวก ATK ซ้ำ" }
+  ],
+  "skillCatalog": {
+    "subSkills": [
+      { "id": "SK_EARTH_SLAM", "nameTh": "เพลงดาบสะท้านปฐพี", "defaultSpCost": 35, "defaultDmgMult": 1.9 },
+      { "id": "SK_WIND_VORTEX", "nameTh": "เพลงดาบพายุคมวายุ", "defaultSpCost": 30, "defaultDmgMult": 1.75 }
+    ],
+    "ultSkills": [
+      { "id": "SK_FIRE_TIGER", "nameTh": "พยัคฆ์เพลิงคำราม", "defaultExCost": 100, "defaultDmgMult": 3.4 },
+      { "id": "SK_THUNDER_DRAGON", "nameTh": "มังกรอัสนีพิโรธ", "defaultExCost": 100, "defaultDmgMult": 3.6 }
+    ]
+  },
+  "consumableCatalog": [
+    { "id": "POTION_HP", "payloadKey": "potions", "nameTh": "โอสถสมุนไพรฟื้นเลือด" },
+    { "id": "ELIXIR_SP", "payloadKey": "manaElixirs", "nameTh": "น้ำทิพย์ฟื้นปราณ" }
+  ],
+  "difficultyCatalog": [
+    { "id": "EASY", "nameTh": "ง่าย", "enemyHpMult": 0.78, "enemyDmgMult": 0.75 },
+    { "id": "NORMAL", "nameTh": "ปกติ", "enemyHpMult": 1.0, "enemyDmgMult": 1.0 },
+    { "id": "HARD", "nameTh": "ยาก", "enemyHpMult": 1.35, "enemyDmgMult": 1.28 }
+  ],
+  "stageEp1EconomyCapManifest": {
+    "description": "เพดานจำนวน Entity และรหัสอ้างอิง (refKey) สูงสุดที่เป็นไปได้ในด่าน EP1 (1-1) สำหรับให้ระบบกลาง DEV ใช้ตรวจจับการเสกเงินหรือยิง Event เกินจริง",
+    "maxCounts": {
+      "overworldRegularEnemies": 27,
+      "caveRegularEnemies": 1,
+      "miniBosses": 2,
+      "mainBoss": 1,
+      "chestsAndRelic": 4,
+      "secretZones": 1,
+      "hostages": 3,
+      "checkpoints": 1,
+      "destructibleProps": 15
+    },
+    "validRefKeys": {
+      "overworldRegularEnemies": [
+        "EP1_ENM_S01_01", "EP1_ENM_S01_02", "EP1_ENM_S01_03", "EP1_ENM_S01_04", "EP1_ENM_S01_05",
+        "EP1_ENM_S01_06", "EP1_ENM_S01_07", "EP1_ENM_S01_08", "EP1_ENM_S01_09", "EP1_ENM_S01_10",
+        "EP1_ENM_S01_11", "EP1_ENM_S01_12", "EP1_ENM_S01_13", "EP1_ENM_S01_14", "EP1_ENM_S01_15",
+        "EP1_ENM_S02_16", "EP1_ENM_S02_17", "EP1_ENM_S02_18", "EP1_ENM_S02_19", "EP1_ENM_S02_20",
+        "EP1_ENM_S02_21", "EP1_ENM_S02_22", "EP1_ENM_S02_23", "EP1_ENM_S02_24", "EP1_ENM_S02_25",
+        "EP1_ENM_S02_26", "EP1_ENM_S02_27"
+      ],
+      "caveRegularEnemies": ["EP1_ENM_T01_01"],
+      "miniBosses": ["EP1_BOSS_01_WARLORD", "EP1_BOSS_02_STONECAPTAIN"],
+      "mainBoss": ["EP1_BOSS_03_STONEKING"],
+      "chestsAndRelic": ["EP1_CHEST_S01_01", "EP1_CHEST_S01_02", "EP1_CHEST_S02_03", "EP1_RELIC_T01"],
+      "secretZones": ["EP1_SECRET_T01"],
+      "hostages": ["EP1_HOSTAGE_01", "EP1_HOSTAGE_02", "EP1_HOSTAGE_03"],
+      "checkpoints": ["EP1_CHECKPOINT_S02"],
+      "destructibleProps": [
+        "EP1_PROP_01", "EP1_PROP_02", "EP1_PROP_03", "EP1_PROP_04", "EP1_PROP_05",
+        "EP1_PROP_06", "EP1_PROP_07", "EP1_PROP_08", "EP1_PROP_09", "EP1_PROP_10",
+        "EP1_PROP_11", "EP1_PROP_12", "EP1_PROP_13", "EP1_PROP_14", "EP1_PROP_15"
+      ]
+    },
+    "bossSummonRule": "สมุนชั่วคราวที่ราชันย์ยักษ์ศิลาเสกในห้องบอส (isBossSummon: true) จะไม่ส่ง ENEMY_KILLED และไม่ดรอปเหรียญ เพื่อป้องกันการฟาร์มเงินเกินเพดานด่าน 100%",
+    "miniBossEventRule": "มินิบอสทั้ง 2 ตัว (EP1_BOSS_01_WARLORD, EP1_BOSS_02_STONECAPTAIN) จะส่งเฉพาะเหตุการณ์ BOSS_DEFEATED (role: MINIBOSS) เท่านั้น ไม่ส่งซ้ำใน ENEMY_KILLED"
+  }
+}

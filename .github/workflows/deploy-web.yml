@@ -1,0 +1,64 @@
+name: Deploy Godot 4 Web (Single-Threaded No-SAB) to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.3-stable & Web Export Templates
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          curl -sSL -o templates.tpz https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          unzip -q -j templates.tpz "templates/web_nothreads_*" "templates/version.txt" -d ~/.local/share/godot/export_templates/4.3.stable
+
+      - name: Run D10 Bridge Native QA (QA_V06_R02 + QA_NATIVE_GATE)
+        run: |
+          ./Godot_v4.3-stable_linux.x86_64 --headless --path . --import --quit
+          ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script res://QA_V06_R02.gd > qa_r02.txt
+          grep 'QA_V06_R02_RESULT={"failed":0,' qa_r02.txt
+          python3 -c '
+          for line in open("qa_r02.txt"):
+              if line.startswith("QA_EVENTS_JSON="):
+                  open("NATIVE_EVENTS.json", "w").write(line.split("=", 1)[1])
+          '
+          node QA_NATIVE_GATE.cjs
+
+      - name: Export Godot 4.3 Single-Threaded No-SAB Web Build
+        run: |
+          mkdir -p build/web
+          ./Godot_v4.3-stable_linux.x86_64 --headless --path . --export-release "Web" build/web/index.html
+          ls -lh build/web
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

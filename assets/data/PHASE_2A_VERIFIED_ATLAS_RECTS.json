@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2A.1.0",
+  "verifiedDate": "2026-12-17",
+  "auditor": "Producer & Systems/Economy Auditor (Chat 2)",
+  "driveRootFolder": "THAI_LEGEND_Master_Hub_and_EP2",
+  "status": "PHASE_2A_9OF9_PASSED_100PCT",
+  "logicalViewport": {
+    "baseResolution": [1280, 720],
+    "bgExportResolution": [1920, 1080],
+    "walkableFloorRatio": 0.78,
+    "walkableFloorY_720p": 561,
+    "walkableFloorY_1080p": 842,
+    "cameraZoomHub": 0.98
+  },
+  "assets": {
+    "BG_HUB_01_MilitaryCamp.webp": {
+      "folder": "02_Hub_BGs",
+      "size": [1920, 1080],
+      "zIndex": 0
+    },
+    "BG_HUB_02_CentralMarket.webp": {
+      "folder": "02_Hub_BGs",
+      "size": [1920, 1080],
+      "zIndex": 0
+    },
+    "WEP_02_Greatsword_Tiers3.png": {
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [1280, 720],
+      "zIndex": 30,
+      "facing": "+X",
+      "regions": {
+        "WEP_GS_TRAINEE_LV1":  [66, 73, 1163, 135],
+        "WEP_GS_WARRIOR_LV20": [49, 290, 1181, 136],
+        "WEP_GS_MASTER_LV40":  [48, 482, 1184, 201]
+      },
+      "gripPivotLocalRatio": [0.16, 0.52]
+    },
+    "VFX_04_Greatsword_Smear2.png": {
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [1280, 640],
+      "zIndex": 40,
+      "regions": {
+        "VFX_GS_OVERHEAD_CLEAVE": [20, 30, 565, 580],
+        "VFX_GS_HORIZ_SWEEP_180": [650, 100, 615, 405]
+      }
+    },
+    "PROP_HUB_01_InteractiveStations3.png": {
+      "folder": "03_Hub_Props_NPCs",
+      "size": [1600, 640],
+      "zIndex": 10,
+      "regions": {
+        "PROP_TRAINING_DUMMY": [54, 129, 431, 490],
+        "PROP_STRATEGY_MAP_TABLE": [512, 335, 576, 282],
+        "PROP_BOSS_BOUNTY_BOARD": [1120, 18, 426, 604]
+      }
+    },
+    "NPC_HUB_CampMasters2.png": {
+      "folder": "03_Hub_Props_NPCs",
+      "size": [1024, 640],
+      "zIndex": 20,
+      "facing": "-X",
+      "regions": {
+        "NPC_01_BLACKSMITH_BOONKONG": [58, 28, 395, 594],
+        "NPC_02_QUARTERMASTER_SRISAMORN": [620, 18, 296, 604]
+      }
+    },
+    "NPC_HUB_MarketVendors2.png": {
+      "folder": "03_Hub_Props_NPCs",
+      "size": [1024, 640],
+      "zIndex": 20,
+      "facing": "-X",
+      "regions": {
+        "NPC_03_HERB_MERCHANT_OBCHOEY": [91, 48, 330, 574],
+        "NPC_04_YANTRA_MASTER_KONGKHA": [627, 18, 373, 604]
+      }
+    },
+    "UI_13_WeaponClass4_and_Mats4_Icons.png": {
+      "folder": "05_UI_Hub_Icons",
+      "size": [1024, 512],
+      "zIndex": 100,
+      "gridCellSize": [256, 256],
+      "regions": {
+        "IC_CLASS_01_DAAB":         [0, 0, 256, 256],
+        "IC_CLASS_02_GREATSWORD":   [256, 0, 256, 256],
+        "IC_CLASS_03_SWORD_SHIELD": [512, 0, 256, 256],
+        "IC_CLASS_04_TWINSWORDS":   [768, 0, 256, 256],
+        "IC_MAT_01_STONE_SHARD":    [0, 256, 256, 256],
+        "IC_MAT_02_NAMPHI_STEEL":   [256, 256, 256, 256],
+        "IC_MAT_03_LEKLAI":         [512, 256, 256, 256],
+        "IC_MAT_04_ROYAL_SILK":     [768, 256, 256, 256]
+      }
+    },
+    "UI_14_Hub_Forge_and_Map_Frames.png": {
+      "folder": "05_UI_Hub_Icons",
+      "size": [1600, 900],
+      "zIndex": 100,
+      "regions": {
+        "UI_FRAME_FORGE_SHOP":    [65, 65, 716, 732],
+        "UI_PIN_STAGE_CLEARED":   [830, 196, 223, 225],
+        "UI_PIN_STAGE_BOSS":      [1077, 171, 220, 262],
+        "UI_PIN_STAGE_LOCKED":    [1321, 196, 223, 225],
+        "UI_BTN_TAB_CAMP":        [873, 530, 300, 165],
+        "UI_BTN_TAB_MARKET":      [1200, 528, 301, 167]
+      }
+    }
+  }
+}

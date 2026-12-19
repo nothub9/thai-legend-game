@@ -1,0 +1,687 @@
+{
+  "asset_id": "HERO_07_Outfit_Master_Lv40_Rig22",
+  "career_tier": "MASTER_LV40",
+  "compatible_skeleton": "HERO_01_Rig22 (1:1 identical pivots_atlas)",
+  "canvas_size": [
+    2400,
+    1350
+  ],
+  "clean_file": "HERO_07_Outfit_Master_Lv40_Rig22_Clean.png",
+  "guide_file": "HERO_07_Outfit_Master_Lv40_Rig22_Guide.png",
+  "pixel_locked_alignment": true,
+  "flipY_required": false,
+  "z_order_back_to_front": [
+    "headband_tails",
+    "l_arm_upper",
+    "l_arm_fore",
+    "l_hand_open_or_grip",
+    "l_thigh",
+    "l_shin",
+    "l_sandal",
+    "pelvis",
+    "r_thigh",
+    "r_shin",
+    "r_sandal",
+    "waist_sash",
+    "torso",
+    "head_idle_or_shout_or_shock",
+    "r_arm_upper",
+    "sword_daab",
+    "r_arm_fore",
+    "r_hand_grip_or_open"
+  ],
+  "parts": {
+    "head_idle": {
+      "index": 1,
+      "label_th": "01. หัวปกติ (Idle)",
+      "rect": [
+        83,
+        137,
+        347,
+        365
+      ],
+      "pivots_local": {
+        "neck": [
+          191,
+          344
+        ],
+        "headband_attach": [
+          125,
+          215
+        ]
+      },
+      "pivots_atlas": {
+        "neck": [
+          274,
+          481
+        ],
+        "headband_attach": [
+          208,
+          352
+        ]
+      }
+    },
+    "head_shout": {
+      "index": 2,
+      "label_th": "02. หัวตะโกนฟัน (Shout)",
+      "rect": [
+        419,
+        137,
+        354,
+        365
+      ],
+      "pivots_local": {
+        "neck": [
+          200,
+          344
+        ],
+        "headband_attach": [
+          132,
+          215
+        ]
+      },
+      "pivots_atlas": {
+        "neck": [
+          619,
+          481
+        ],
+        "headband_attach": [
+          551,
+          352
+        ]
+      }
+    },
+    "head_shock": {
+      "index": 3,
+      "label_th": "03. หัวตกใจโดนตี (Shock)",
+      "rect": [
+        756,
+        136,
+        354,
+        366
+      ],
+      "pivots_local": {
+        "neck": [
+          198,
+          345
+        ],
+        "headband_attach": [
+          132,
+          216
+        ]
+      },
+      "pivots_atlas": {
+        "neck": [
+          954,
+          481
+        ],
+        "headband_attach": [
+          888,
+          352
+        ]
+      }
+    },
+    "headband_tails": {
+      "index": 4,
+      "label_th": "04. หางผ้าโพกหัวแดง",
+      "rect": [
+        1124,
+        274,
+        222,
+        207
+      ],
+      "pivots_local": {
+        "knot": [
+          195,
+          38
+        ]
+      },
+      "pivots_atlas": {
+        "knot": [
+          1319,
+          312
+        ]
+      }
+    },
+    "torso": {
+      "index": 5,
+      "label_th": "05. เสื้อกั๊กลำตัวบน",
+      "rect": [
+        1365,
+        203,
+        242,
+        292
+      ],
+      "pivots_local": {
+        "waist_bottom": [
+          123,
+          236
+        ],
+        "neck_socket": [
+          128,
+          40
+        ],
+        "r_shoulder_socket": [
+          54,
+          120
+        ],
+        "l_shoulder_socket": [
+          202,
+          118
+        ]
+      },
+      "pivots_atlas": {
+        "waist_bottom": [
+          1488,
+          439
+        ],
+        "neck_socket": [
+          1493,
+          243
+        ],
+        "r_shoulder_socket": [
+          1419,
+          323
+        ],
+        "l_shoulder_socket": [
+          1567,
+          321
+        ]
+      }
+    },
+    "pelvis": {
+      "index": 6,
+      "label_th": "06. กางเกงสะโพกชั้นใน",
+      "rect": [
+        1636,
+        254,
+        249,
+        213
+      ],
+      "pivots_local": {
+        "waist_top": [
+          124,
+          46
+        ],
+        "r_hip_socket": [
+          76,
+          143
+        ],
+        "l_hip_socket": [
+          178,
+          143
+        ]
+      },
+      "pivots_atlas": {
+        "waist_top": [
+          1760,
+          300
+        ],
+        "r_hip_socket": [
+          1712,
+          397
+        ],
+        "l_hip_socket": [
+          1814,
+          397
+        ]
+      }
+    },
+    "waist_sash": {
+      "index": 7,
+      "label_th": "07. ผ้าคาดเอวชายกนกแดง",
+      "rect": [
+        1903,
+        255,
+        248,
+        272
+      ],
+      "pivots_local": {
+        "waist_top": [
+          123,
+          47
+        ]
+      },
+      "pivots_atlas": {
+        "waist_top": [
+          2026,
+          302
+        ]
+      }
+    },
+    "sword_daab": {
+      "index": 8,
+      "label_th": "08. ดาบโค้งไทย (Daab)",
+      "rect": [
+        2144,
+        134,
+        123,
+        477
+      ],
+      "pivots_local": {
+        "hilt_grip": [
+          36,
+          387
+        ],
+        "blade_tip": [
+          88,
+          18
+        ]
+      },
+      "pivots_atlas": {
+        "hilt_grip": [
+          2180,
+          521
+        ],
+        "blade_tip": [
+          2232,
+          152
+        ]
+      }
+    },
+    "r_arm_upper": {
+      "index": 9,
+      "label_th": "09. ต้นแขนขวา (สักยันต์)",
+      "rect": [
+        217,
+        586,
+        151,
+        251
+      ],
+      "pivots_local": {
+        "shoulder": [
+          92,
+          64
+        ],
+        "elbow": [
+          35,
+          206
+        ]
+      },
+      "pivots_atlas": {
+        "shoulder": [
+          309,
+          650
+        ],
+        "elbow": [
+          252,
+          792
+        ]
+      }
+    },
+    "r_arm_fore": {
+      "index": 10,
+      "label_th": "10. ปลายแขนขวา",
+      "rect": [
+        442,
+        692,
+        217,
+        100
+      ],
+      "pivots_local": {
+        "elbow": [
+          36,
+          41
+        ],
+        "wrist": [
+          189,
+          66
+        ]
+      },
+      "pivots_atlas": {
+        "elbow": [
+          478,
+          733
+        ],
+        "wrist": [
+          631,
+          758
+        ]
+      }
+    },
+    "r_hand_open": {
+      "index": 11,
+      "label_th": "11. มือขวาแบ",
+      "rect": [
+        749,
+        699,
+        147,
+        120
+      ],
+      "pivots_local": {
+        "wrist": [
+          29,
+          30
+        ]
+      },
+      "pivots_atlas": {
+        "wrist": [
+          778,
+          729
+        ]
+      }
+    },
+    "r_hand_grip": {
+      "index": 12,
+      "label_th": "12. มือขวากำดาบ",
+      "rect": [
+        1003,
+        695,
+        129,
+        100
+      ],
+      "pivots_local": {
+        "wrist": [
+          27,
+          34
+        ],
+        "weapon_socket": [
+          77,
+          54
+        ]
+      },
+      "pivots_atlas": {
+        "wrist": [
+          1030,
+          729
+        ],
+        "weapon_socket": [
+          1080,
+          749
+        ]
+      }
+    },
+    "l_arm_upper": {
+      "index": 13,
+      "label_th": "13. ต้นแขนซ้าย",
+      "rect": [
+        1267,
+        590,
+        149,
+        251
+      ],
+      "pivots_local": {
+        "shoulder": [
+          59,
+          64
+        ],
+        "elbow": [
+          113,
+          206
+        ]
+      },
+      "pivots_atlas": {
+        "shoulder": [
+          1326,
+          654
+        ],
+        "elbow": [
+          1380,
+          796
+        ]
+      }
+    },
+    "l_arm_fore": {
+      "index": 14,
+      "label_th": "14. ปลายแขนซ้าย",
+      "rect": [
+        1513,
+        692,
+        219,
+        104
+      ],
+      "pivots_local": {
+        "elbow": [
+          37,
+          44
+        ],
+        "wrist": [
+          191,
+          71
+        ]
+      },
+      "pivots_atlas": {
+        "elbow": [
+          1550,
+          736
+        ],
+        "wrist": [
+          1704,
+          763
+        ]
+      }
+    },
+    "l_hand_open": {
+      "index": 15,
+      "label_th": "15. มือซ้ายแบตั้งการ์ด",
+      "rect": [
+        1820,
+        704,
+        153,
+        107
+      ],
+      "pivots_local": {
+        "wrist": [
+          31,
+          28
+        ]
+      },
+      "pivots_atlas": {
+        "wrist": [
+          1851,
+          732
+        ]
+      }
+    },
+    "l_hand_grip": {
+      "index": 16,
+      "label_th": "16. มือซ้ายกำดาบ (2H)",
+      "rect": [
+        2048,
+        693,
+        130,
+        103
+      ],
+      "pivots_local": {
+        "wrist": [
+          27,
+          35
+        ],
+        "weapon_socket": [
+          78,
+          56
+        ]
+      },
+      "pivots_atlas": {
+        "wrist": [
+          2075,
+          728
+        ],
+        "weapon_socket": [
+          2126,
+          749
+        ]
+      }
+    },
+    "r_thigh": {
+      "index": 17,
+      "label_th": "17. ต้นขาขวา",
+      "rect": [
+        364,
+        906,
+        177,
+        308
+      ],
+      "pivots_local": {
+        "hip": [
+          106,
+          57
+        ],
+        "knee": [
+          77,
+          248
+        ]
+      },
+      "pivots_atlas": {
+        "hip": [
+          470,
+          963
+        ],
+        "knee": [
+          441,
+          1154
+        ]
+      }
+    },
+    "r_shin": {
+      "index": 18,
+      "label_th": "18. หน้าแข้งขวา",
+      "rect": [
+        672,
+        927,
+        126,
+        279
+      ],
+      "pivots_local": {
+        "knee": [
+          64,
+          64
+        ],
+        "ankle": [
+          49,
+          257
+        ]
+      },
+      "pivots_atlas": {
+        "knee": [
+          736,
+          991
+        ],
+        "ankle": [
+          721,
+          1184
+        ]
+      }
+    },
+    "r_sandal": {
+      "index": 19,
+      "label_th": "19. รองเท้าแตะขวา",
+      "rect": [
+        925,
+        1096,
+        170,
+        130
+      ],
+      "pivots_local": {
+        "ankle": [
+          48,
+          29
+        ],
+        "sole_contact": [
+          89,
+          121
+        ]
+      },
+      "pivots_atlas": {
+        "ankle": [
+          973,
+          1125
+        ],
+        "sole_contact": [
+          1014,
+          1217
+        ]
+      }
+    },
+    "l_thigh": {
+      "index": 20,
+      "label_th": "20. ต้นขาซ้าย",
+      "rect": [
+        1304,
+        910,
+        173,
+        305
+      ],
+      "pivots_local": {
+        "hip": [
+          70,
+          55
+        ],
+        "knee": [
+          95,
+          245
+        ]
+      },
+      "pivots_atlas": {
+        "hip": [
+          1374,
+          965
+        ],
+        "knee": [
+          1399,
+          1155
+        ]
+      }
+    },
+    "l_shin": {
+      "index": 21,
+      "label_th": "21. หน้าแข้งซ้าย",
+      "rect": [
+        1620,
+        932,
+        121,
+        275
+      ],
+      "pivots_local": {
+        "knee": [
+          60,
+          65
+        ],
+        "ankle": [
+          59,
+          255
+        ]
+      },
+      "pivots_atlas": {
+        "knee": [
+          1680,
+          997
+        ],
+        "ankle": [
+          1679,
+          1187
+        ]
+      }
+    },
+    "l_sandal": {
+      "index": 22,
+      "label_th": "22. รองเท้าแตะซ้าย",
+      "rect": [
+        1881,
+        1098,
+        169,
+        122
+      ],
+      "pivots_local": {
+        "ankle": [
+          47,
+          29
+        ],
+        "sole_contact": [
+          89,
+          114
+        ]
+      },
+      "pivots_atlas": {
+        "ankle": [
+          1928,
+          1127
+        ],
+        "sole_contact": [
+          1970,
+          1212
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Godot 4.x
+.godot/
+*.tmp
+NATIVE_EVENTS.json
+exports/

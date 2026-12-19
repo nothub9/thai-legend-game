@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "2B.1.0",
+  "verifiedDate": "2026-12-17",
+  "auditor": "Producer & Art/QA Command Center",
+  "driveRootFolder": "THAI_LEGEND_Master_Hub_and_EP2",
+  "status": "PHASE_2B_8OF8_AND_RIG22_ARMORS_PASSED_100PCT",
+  "assets": {
+    "WEP_03_BronzeShield_Tiers3.png": {
+      "file": "WEP_03_BronzeShield_Tiers3.png",
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [
+        1024,
+        512
+      ],
+      "kb": 708.3,
+      "zIndex": 31,
+      "facing": "+X",
+      "attachBone": "l_arm_fore",
+      "armStrapPivotLocalRatio": [
+        0.46,
+        0.52
+      ],
+      "regions": {
+        "WEP_SHD_TRAINEE_LV1": [
+          26,
+          68,
+          312,
+          376
+        ],
+        "WEP_SHD_WARRIOR_LV20": [
+          356,
+          68,
+          312,
+          376
+        ],
+        "WEP_SHD_MASTER_LV40": [
+          686,
+          68,
+          312,
+          376
+        ]
+      }
+    },
+    "WEP_04_TwinSwords_Tiers3.png": {
+      "file": "WEP_04_TwinSwords_Tiers3.png",
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [
+        1280,
+        720
+      ],
+      "kb": 344.8,
+      "zIndex": 30,
+      "facing": "+X",
+      "dualWieldSockets": [
+        "r_hand_grip.weapon_socket",
+        "l_hand_grip.weapon_socket"
+      ],
+      "gripPivotLocalRatio": [
+        0.16,
+        0.56
+      ],
+      "regions": {
+        "WEP_TWIN_TRAINEE_LV1": [
+          140,
+          85,
+          910,
+          100
+        ],
+        "WEP_TWIN_WARRIOR_LV20": [
+          140,
+          307,
+          935,
+          106
+        ],
+        "WEP_TWIN_MASTER_LV40": [
+          140,
+          504,
+          955,
+          162
+        ]
+      }
+    },
+    "VFX_05_ShieldGuard_and_TwinFlurry.png": {
+      "file": "VFX_05_ShieldGuard_and_TwinFlurry.png",
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [
+        1280,
+        640
+      ],
+      "kb": 573.5,
+      "zIndex": 40,
+      "regions": {
+        "VFX_SHIELD_PERFECT_GUARD_WAVE": [
+          48,
+          40,
+          545,
+          560
+        ],
+        "VFX_TWIN_XSLASH_FINISHER": [
+          682,
+          40,
+          557,
+          560
+        ]
+      }
+    },
+    "HERO_06_Outfit_Warrior_Lv20_Rig22_Clean.png": {
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [
+        2400,
+        1350
+      ],
+      "kb": 1390.0,
+      "zIndex": 30,
+      "guideFile": "HERO_06_Outfit_Warrior_Lv20_Rig22_Guide.png",
+      "atlasFile": "HERO_06_Outfit_Warrior_Lv20_Rig22_atlas.json",
+      "compatibleSkeleton": "HERO_01_Rig22"
+    },
+    "HERO_07_Outfit_Master_Lv40_Rig22_Clean.png": {
+      "folder": "01_Hero_Weapons_Outfits",
+      "size": [
+        2400,
+        1350
+      ],
+      "kb": 1048.1,
+      "zIndex": 30,
+      "guideFile": "HERO_07_Outfit_Master_Lv40_Rig22_Guide.png",
+      "atlasFile": "HERO_07_Outfit_Master_Lv40_Rig22_atlas.json",
+      "compatibleSkeleton": "HERO_01_Rig22"
+    },
+    "UI_15_Ayutthaya_WorldMap_Board.webp": {
+      "file": "UI_15_Ayutthaya_WorldMap_Board.webp",
+      "folder": "05_UI_Hub_Icons",
+      "size": [
+        1920,
+        1080
+      ],
+      "kb": 291.1,
+      "webpQuality": 56,
+      "zIndex": 100,
+      "mapNodeAnchors_1920x1080": {
+        "HUB_ROYAL_CAMP_AND_MARKET": [
+          345,
+          765
+        ],
+        "EP1_1_1_STONE_FOREST": [
+          690,
+          395
+        ],
+        "EP2_2_1_RUINED_PAGODA": [
+          1265,
+          650
+        ],
+        "EP3_3_1_ROYAL_CITADEL": [
+          1565,
+          295
+        ]
+      }
+    },
+    "NPC_HUB_SwordMaster_and_Caravan.png": {
+      "file": "NPC_HUB_SwordMaster_and_Caravan.png",
+      "folder": "03_Hub_Props_NPCs",
+      "size": [
+        1024,
+        640
+      ],
+      "kb": 541.3,
+      "zIndex": 20,
+      "facing": "-X",
+      "zeroRedClashVerified": true,
+      "regions": {
+        "NPC_05_SWORDMASTER_PHANRUEANG": [
+          130,
+          26,
+          270,
+          596
+        ],
+        "NPC_06_CARAVAN_EXCHANGE_MASTER": [
+          562,
+          74,
+          397,
+          548
+        ]
+      }
+    },
+    "PROP_HUB_02_ForgeFire_and_MarketStalls.png": {
+      "file": "PROP_HUB_02_ForgeFire_and_MarketStalls.png",
+      "folder": "03_Hub_Props_NPCs",
+      "size": [
+        1600,
+        640
+      ],
+      "kb": 812.7,
+      "zIndex": 10,
+      "transparentStallWindowVerified": true,
+      "regions": {
+        "PROP_FORGE_FURNACE_AND_BELLOWS": [
+          80,
+          107,
+          661,
+          515
+        ],
+        "PROP_MARKET_CANOPY_STALL": [
+          905,
+          24,
+          560,
+          598
+        ]
+      }
+    }
+  }
+}

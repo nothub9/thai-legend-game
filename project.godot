@@ -1,0 +1,34 @@
+; Engine configuration file.
+; THAI LEGEND — EP1 Stage 1 Full Clear + 4 Weapons + 3 Armors + Bridge v1.1 (v06_WIP)
+
+config_version=5
+
+[application]
+
+config/name="THAI LEGEND — EP1 Stage 1 (v06_WIP)"
+config/description="THAI LEGEND Stage 1 (EP1_1_1) Godot 4.3 Build — 4 Zones, 3 Armors, 4 Weapons, Real Audio, ThaiLegendBridge v1.1"
+run/main_scene="res://scenes/Main_EP1_Stage1.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+ThaiLegendBridge="*res://scripts/ThaiLegendBridge.gd"
+Stage1Audio="*res://scripts/Stage1AudioDirector78.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Loma-Bold.otf"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.08, 0.07, 0.06, 1)
